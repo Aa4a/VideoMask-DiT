@@ -1,0 +1,23 @@
+# Local configuration
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Training assets and runs
+/data/
+/datasets/
+/outputs/
+/checkpoints/
+/runs/
+/wandb/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.mp4
+*.mov
