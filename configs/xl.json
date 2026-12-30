@@ -1,0 +1,85 @@
+{
+  "name": "VideoMask-DiT-XL",
+  "status": "design",
+  "video": {
+    "frames": 81,
+    "height": 720,
+    "width": 1280,
+    "vae": "Wan 2.1",
+    "frozen": true,
+    "latent_channels": 16,
+    "temporal_stride": 4,
+    "spatial_stride": 8
+  },
+  "text": {
+    "encoder": null,
+    "family": "lightweight_multilingual",
+    "frozen": true,
+    "max_tokens": 128
+  },
+  "transformer": {
+    "streams": 2,
+    "hidden_size": 1280,
+    "num_layers": 28,
+    "num_heads": 20,
+    "head_dim": 64,
+    "ffn_hidden_size": 3456,
+    "patch_size": [
+      1,
+      4,
+      4
+    ],
+    "attention": "global_joint",
+    "causal": false,
+    "rope_axes": [
+      16,
+      24,
+      24
+    ],
+    "ffn": "swiglu",
+    "norm": "rmsnorm",
+    "mask_queries": 0
+  },
+  "decoder": {
+    "rgb_scales": [
+      8,
+      4,
+      2
+    ],
+    "output_channels": 1,
+    "temporal_upsample": [
+      2,
+      2
+    ],
+    "chunk_spatial_decode": true
+  },
+  "precision": {
+    "linear": "nvfp4",
+    "recipe": "NVFP4BlockScaling",
+    "disable_rht": true,
+    "disable_stochastic_rounding": true,
+    "attention": "bf16",
+    "decoder": "bf16",
+    "loss": "fp32",
+    "optimizer_state": "fp32"
+  },
+  "training": {
+    "gpu": "RTX 5090",
+    "gpu_gb": 32,
+    "micro_batch": 1,
+    "checkpoint_blocks": true,
+    "cache_frozen_features": true,
+    "trainable_parameter_estimate": 1130000000,
+    "loss": [
+      "bce_with_logits",
+      "dice"
+    ]
+  },
+  "inference": {
+    "gpu": "RTX 5060 Ti",
+    "gpu_gb": 16,
+    "batch_size": 1,
+    "peak_budget_gib": 15,
+    "peak_measured_gib": null
+  }
+}
